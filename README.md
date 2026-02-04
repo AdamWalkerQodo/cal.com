@@ -5,7 +5,7 @@
   </a>
 
 
-<h1> Adams Calendar Applicationasc </h1>
+<h1> Adams Calendar Application </h1>
   <h3 align="center">Cal.com</h3>
 
   <p align="center">
