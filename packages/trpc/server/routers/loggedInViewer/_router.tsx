@@ -4,6 +4,7 @@ import { ZAddNotificationsSubscriptionInputSchema } from "./addNotificationsSubs
 import { ZAddSecondaryEmailInputSchema } from "./addSecondaryEmail.schema";
 import { ZConnectAndJoinInputSchema } from "./connectAndJoin.schema";
 import { ZEventTypeOrderInputSchema } from "./eventTypeOrder.schema";
+import { ZGetBookingStatsInputSchema } from "./getBookingStats.schema";
 import { ZNoShowInputSchema } from "./markNoShow.schema";
 import { teamsAndUserProfilesQuery } from "./procedures/teamsAndUserProfilesQuery";
 import { ZRemoveNotificationsSubscriptionInputSchema } from "./removeNotificationsSubscription.schema";
@@ -70,5 +71,9 @@ export const loggedInViewerRouter = router({
   markNoShow: authedProcedure.input(ZNoShowInputSchema).mutation(async (opts) => {
     const { markNoShow } = await import("./markNoShow.handler");
     return markNoShow(opts);
+  }),
+  getBookingStats: authedProcedure.input(ZGetBookingStatsInputSchema).query(async ({ ctx, input }) => {
+    const { getBookingStats } = await import("./getBookingStats.handler");
+    return getBookingStats({ ctx, input });
   }),
 });
